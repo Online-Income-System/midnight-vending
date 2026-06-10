@@ -1,0 +1,108 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand palette pulled from the Instagram set: near-black canvas, neon
+     magenta + cyan as the two leads, with secondary product-icon accents. */
+  --color-ink-950: #050409;
+  --color-ink-900: #08060f;
+  --color-ink-800: #0e0b1a;
+  --color-ink-700: #161226;
+
+  --color-neon-pink: #ff2da8;
+  --color-neon-magenta: #ff4dd2;
+  --color-neon-cyan: #19e3ff;
+  --color-neon-blue: #2b8cff;
+  --color-neon-green: #2bff88;
+  --color-neon-orange: #ffae2b;
+  --color-neon-purple: #b06bff;
+  --color-neon-yellow: #ffe14d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-sans antialiased text-slate-200 bg-ink-900;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-white;
+  }
+}
+
+/* ---- Neon helpers ---------------------------------------------------- */
+
+/* Soft ambient glow used behind hero elements. */
+.glow-pink   { filter: drop-shadow(0 0 18px rgba(255, 45, 168, 0.55)); }
+.glow-cyan   { filter: drop-shadow(0 0 18px rgba(25, 227, 255, 0.55)); }
+
+/* Text that reads like a neon sign. */
+.neon-pink {
+  color: #ff64c4;
+  text-shadow: 0 0 6px rgba(255, 45, 168, 0.9), 0 0 22px rgba(255, 45, 168, 0.55);
+}
+.neon-cyan {
+  color: #6ef0ff;
+  text-shadow: 0 0 6px rgba(25, 227, 255, 0.9), 0 0 22px rgba(25, 227, 255, 0.5);
+}
+
+/* Pink→cyan gradient text, the signature look from the posts. */
+.text-gradient {
+  background: linear-gradient(100deg, #ff2da8 0%, #ff4dd2 35%, #b06bff 60%, #19e3ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Glassy card on the dark canvas. */
+.glass {
+  background: rgba(255, 255, 255, 0.035);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Outlined neon pill/box. */
+.neon-border-pink {
+  border: 1.5px solid rgba(255, 45, 168, 0.7);
+  box-shadow: 0 0 12px rgba(255, 45, 168, 0.35), inset 0 0 12px rgba(255, 45, 168, 0.12);
+}
+.neon-border-cyan {
+  border: 1.5px solid rgba(25, 227, 255, 0.7);
+  box-shadow: 0 0 12px rgba(25, 227, 255, 0.3), inset 0 0 12px rgba(25, 227, 255, 0.1);
+}
+
+/* Page-level ambient gradient wash. */
+.aurora {
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(255, 45, 168, 0.16) 0%, transparent 60%),
+    radial-gradient(55% 45% at 90% 10%, rgba(25, 227, 255, 0.14) 0%, transparent 60%),
+    radial-gradient(70% 60% at 50% 110%, rgba(176, 107, 255, 0.12) 0%, transparent 60%);
+}
+
+/* Subtle reflective floor used under the hero machine. */
+.floor-reflection {
+  background: linear-gradient(180deg, transparent 0%, rgba(25, 227, 255, 0.06) 40%, rgba(255, 45, 168, 0.06) 100%);
+}
+
+@keyframes flicker {
+  0%, 100%   { opacity: 1; }
+  92%        { opacity: 1; }
+  93%        { opacity: 0.55; }
+  94%        { opacity: 1; }
+  96%        { opacity: 0.7; }
+  97%        { opacity: 1; }
+}
+.flicker { animation: flicker 6s infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+.float { animation: float 6s ease-in-out infinite; }

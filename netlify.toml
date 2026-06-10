@@ -1,0 +1,13 @@
+# Netlify deploy config.
+#
+# The site is a vite-react-ssg static build (publish dir: dist).
+# Front-end only for v1 — no serverless functions yet. The venue inquiry form
+# is UI-only; wire it to a backend (Supabase + Resend, like Science of Selling)
+# when the project is greenlit.
+#
+# NOTE: vite.config.ts uses base './' for local file:// previewing. For a clean
+# Netlify deploy you can set base back to '/'.
+
+[build]
+  command   = "npm run build"
+  publish   = "dist"
